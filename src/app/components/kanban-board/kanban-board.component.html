@@ -1,0 +1,42 @@
+<div class="board-container">
+  <header class="board-header">
+    <h1>KanbanBoard</h1>
+  </header>
+
+  <div class="board-columns" cdkDropListGroup>
+    @for (col of columns; track col.id) {
+      <div class="column">
+        <div class="column-header" [style.backgroundColor]="col.color">
+          <h2>{{ col.title }}</h2>
+          <span class="badge">{{ getCardsByStatus(col.id).length }}</span>
+        </div>
+
+        <div
+          cdkDropList
+          [cdkDropListData]="getCardsByStatus(col.id)"
+          class="card-list"
+          (cdkDropListDropped)="onDrop($event, col.id)">
+          
+          @for (card of getCardsByStatus(col.id); track card.id) {
+            <div class="card-wrapper" cdkDrag>
+              <app-kanban-card 
+                [card]="card"
+                (edit)="onEditCard(card)"
+                (delete)="onDeleteCard(card.id)">
+              </app-kanban-card>
+            </div>
+          } @empty {
+            <div class="placeholder">
+              Drag your tasks here or press + to add new tasks
+            </div>
+          }
+
+          <div class="column-actions">
+            <button class="btn-add-inline" type="button" (click)="onAddCard(col.id)">+</button>
+          </div>
+          
+        </div>
+      </div>
+    }
+  </div>
+</div>

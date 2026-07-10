@@ -1,0 +1,11 @@
+<div class="card-body">
+  <h3>{{ card.title }}</h3>
+  <span class="card-date">{{ formatDate(card.createdAt) }}</span>
+  @if (card.description) {
+    <p class="card-desc">{{ card.description }}</p>
+  }
+</div>
+<div class="card-actions">
+  <button class="btn-edit" type="button" (click)="edit.emit()">✏️</button>
+  <button class="btn-delete" type="button" (click)="delete.emit()">🗑️</button>
+</div>
